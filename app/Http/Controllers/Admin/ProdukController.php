@@ -44,7 +44,11 @@ class ProdukController extends Controller
         if ($request->hasFile('gambar')) {
             $data['gambar'] = $this->simpanGambar($request);
         }
+        $lama = $produk->gambar;
         $produk->update($data);
+        if (isset($data['gambar'])) {
+            $this->bersihkanUnggahan($lama);
+        }
 
         return back()->with('sukses', 'Produk diperbarui.');
     }
@@ -52,6 +56,8 @@ class ProdukController extends Controller
     public function destroy(Produk $produk)
     {
         $this->hapusJikaTidakDipakai($produk, 'Produk tidak dapat dihapus karena masih memiliki varian.');
+
+        $this->bersihkanUnggahan($produk->gambar);
 
         return back()->with('sukses', 'Produk dihapus.');
     }
@@ -102,6 +108,15 @@ class ProdukController extends Controller
         ]);
     }
 
+    private function bersihkanUnggahan(?string $gambar): void
+    {
+        // Hanya kelola foto baru buatan aplikasi, bukan aset atau unggahan lama.
+        if ($gambar && preg_match('~^uploads/produk/bc-[a-zA-Z0-9]{40}\.(png|jpe?g|webp)$~D', $gambar)
+            && ! Produk::where('gambar', $gambar)->exists()) {
+            \Illuminate\Support\Facades\File::delete(public_path($gambar));
+        }
+    }
+
     private function simpanGambar(Request $request): ?string
     {
         if (! $request->hasFile('gambar')) {
@@ -110,7 +125,7 @@ class ProdukController extends Controller
 
         $file = $request->file('gambar');
         $request->validate(['gambar' => 'image|mimes:jpg,jpeg,png,webp|max:2048']);
-        $nama = $file->hashName();
+        $nama = 'bc-'. $file->hashName();
         $file->move(public_path('uploads/produk'), $nama);
 
         return 'uploads/produk/'.$nama;

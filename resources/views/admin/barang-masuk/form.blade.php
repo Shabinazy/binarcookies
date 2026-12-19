@@ -36,9 +36,9 @@
                             @endforeach
                         </select>
                     </div>
-                    <div class="col-md-2"><input type="number" step="0.01" name="qty[]" class="form-control" placeholder="Qty" required></div>
-                    <div class="col-md-3"><input type="number" name="harga_satuan[]" class="form-control" placeholder="Harga satuan (Rp)" required></div>
-                    <div class="col-md-2"><button type="button" class="btn btn-outline-danger w-100" onclick="this.closest('.baris').remove()">Hapus</button></div>
+                    <div class="col-md-2"><input type="number" min="0.01" step="0.01" name="qty[]" class="form-control" placeholder="Qty" required></div>
+                    <div class="col-md-3"><input type="number" min="0" name="harga_satuan[]" class="form-control" placeholder="Harga satuan (Rp)" required></div>
+                    <div class="col-md-2"><button type="button" class="btn btn-outline-danger w-100" onclick="if(this.closest('.baris').parentElement.querySelectorAll('.baris').length > 1) this.closest('.baris').remove()">Hapus</button></div>
                 </div>
             </div>
             <button type="button" class="btn btn-outline-secondary btn-sm mb-3" id="tambahBaris">+ Tambah Bahan</button>
@@ -53,7 +53,10 @@
 <script>
     document.getElementById('tambahBaris').addEventListener('click', () => {
         const wadah = document.getElementById('barisBahan');
-        wadah.appendChild(wadah.querySelector('.baris').cloneNode(true));
+        const baru = wadah.querySelector('.baris').cloneNode(true);
+        baru.querySelectorAll('input').forEach(input => input.value = '');
+        baru.querySelectorAll('select').forEach(select => select.selectedIndex = 0);
+        wadah.appendChild(baru);
     });
 </script>
 @endpush

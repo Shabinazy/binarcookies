@@ -41,7 +41,7 @@
                             <input type="number" name="qty[]" class="form-control" value="{{ $d->qty ?? 1 }}" min="1" required>
                         </div>
                         <div class="col-md-2">
-                            <button type="button" class="btn btn-outline-danger w-100" onclick="this.closest('.baris').remove()">Hapus</button>
+                            <button type="button" class="btn btn-outline-danger w-100" onclick="if(this.closest('.baris').parentElement.querySelectorAll('.baris').length > 1) this.closest('.baris').remove()">Hapus</button>
                         </div>
                     </div>
                 @endforeach
@@ -58,7 +58,10 @@
 <script>
     document.getElementById('tambahBaris').addEventListener('click', () => {
         const wadah = document.getElementById('barisKomposisi');
-        wadah.appendChild(wadah.querySelector('.baris').cloneNode(true));
+        const baru = wadah.querySelector('.baris').cloneNode(true);
+        baru.querySelectorAll('input').forEach(input => input.value = '1');
+        baru.querySelectorAll('select').forEach(select => select.selectedIndex = 0);
+        wadah.appendChild(baru);
     });
 </script>
 @endpush

@@ -35,9 +35,9 @@ class BarangMasukController extends Controller
             'id_bahan' => 'required|array|min:1',
             'id_bahan.*' => 'exists:bahan_baku,id_bahan',
             'qty' => 'required|array',
-            'qty.*' => 'numeric|min:0',
+            'qty.*' => 'required|numeric|min:0.01|decimal:0,2',
             'harga_satuan' => 'required|array',
-            'harga_satuan.*' => 'numeric|min:0',
+            'harga_satuan.*' => 'required|numeric|min:0',
         ]);
 
         DB::transaction(function () use ($data) {
