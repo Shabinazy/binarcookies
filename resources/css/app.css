@@ -1,0 +1,196 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+:root {
+    --cokelat: #573326;
+    --cokelat-gelap: #39221a;
+    --karamel: #c9824b;
+    --krem: #fffaf5;
+    --teks: #2f2925;
+    --bayangan: 0 12px 30px rgba(80, 48, 32, .09);
+}
+
+body {
+    background: #f8f9fa;
+    color: var(--teks);
+}
+
+.bg-cokelat {
+    background: var(--cokelat-gelap) !important;
+}
+
+.navbar {
+    box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .08);
+}
+
+.navbar-brand {
+    font-weight: 800;
+    letter-spacing: -.3px;
+}
+
+.navbar .nav-link {
+    border-radius: .375rem;
+    margin: .125rem;
+}
+
+.navbar .nav-link:hover {
+    background: rgba(255, 255, 255, .1);
+    color: #fff;
+}
+
+.navbar-expand-md .navbar-toggler {
+    display: none;
+}
+
+.navbar-expand-md .navbar-collapse {
+    display: flex !important;
+    flex-basis: auto;
+}
+
+.navbar .navbar-collapse.show {
+    display: flex !important;
+    visibility: visible !important;
+}
+
+.btn-primary {
+    background-color: var(--cokelat) !important;
+    border-color: var(--cokelat) !important;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background-color: var(--cokelat-gelap) !important;
+    border-color: var(--cokelat-gelap) !important;
+}
+
+.btn-cokelat {
+    background: var(--cokelat);
+    border-color: var(--cokelat);
+    color: #fff;
+}
+
+.btn-cokelat:hover,
+.btn-cokelat:focus {
+    background: var(--cokelat-gelap);
+    border-color: var(--cokelat-gelap);
+    color: #fff;
+}
+
+.card {
+    border: 0;
+    border-radius: .75rem;
+    box-shadow: 0 .125rem .5rem rgba(0, 0, 0, .08);
+}
+
+.card-produk {
+    overflow: hidden;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.card-produk:hover {
+    box-shadow: 0 .75rem 1.5rem rgba(80, 48, 32, .14);
+    transform: translateY(-4px);
+}
+
+.card-produk img,
+.produk-placeholder {
+    height: 210px;
+    object-fit: cover;
+}
+
+.produk-placeholder {
+    align-items: center;
+    background: linear-gradient(135deg, #ffe2b7, #f8b878);
+    display: flex;
+    font-size: 4rem;
+    justify-content: center;
+}
+
+.katalog-hero {
+    background: linear-gradient(135deg, #fff3df, #ffe2b7);
+    border: 0;
+    border-radius: .75rem;
+    padding: 2.5rem 1.5rem;
+}
+
+.katalog-hero h2 {
+    color: var(--cokelat-gelap);
+}
+
+.filter-box {
+    background: #fff;
+    border: 1px solid #e9ecef;
+    border-radius: .75rem;
+    box-shadow: 0 .125rem .5rem rgba(0, 0, 0, .06);
+    padding: 1.25rem;
+}
+
+footer {
+    background: var(--cokelat-gelap) !important;
+}
+
+.sidebar {
+    background: linear-gradient(180deg, var(--cokelat-gelap), #4b2d21) !important;
+    min-height: 100vh;
+}
+
+.sidebar a {
+    color: #e8dccf;
+    display: block;
+    padding: .65rem .8rem;
+    text-decoration: none;
+    border-radius: .5rem;
+    transition: background-color .2s ease, padding-left .2s ease;
+}
+
+.sidebar a:hover,
+.sidebar a.aktif {
+    background: rgba(255, 255, 255, .13) !important;
+    padding-left: 1.25rem;
+}
+
+.admin-content {
+    min-height: 100vh;
+}
+
+.form-control,
+.form-select {
+    border-color: #ced4da;
+    border-radius: .375rem;
+    padding: .65rem .8rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--karamel);
+    box-shadow: 0 0 0 .2rem rgba(201, 130, 75, .16);
+}
+
+@media (max-width: 767.98px) {
+    .navbar-expand-md .navbar-toggler {
+        display: block;
+    }
+
+    .navbar-expand-md .navbar-collapse {
+        display: none !important;
+    }
+
+    .navbar-expand-md .navbar-collapse.show {
+        display: block !important;
+    }
+
+    .sidebar {
+        min-height: auto !important;
+    }
+
+    .admin-content {
+        min-height: auto;
+    }
+}
