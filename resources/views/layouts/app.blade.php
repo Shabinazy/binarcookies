@@ -23,7 +23,7 @@
                     @auth
                         <li class="nav-item"><a class="nav-link" href="{{ route('pesanan.index') }}" @if(request()->routeIs('pesanan.*')) aria-current="page" @endif>Pesanan</a></li>
                         <li class="nav-item"><a class="nav-link" href="{{ route('alamat.index') }}" @if(request()->routeIs('alamat.*')) aria-current="page" @endif>Alamat</a></li>
-                        <li class="nav-item"><a class="nav-link" href="{{ route('chat.index') }}" @if(request()->routeIs('chat.*')) aria-current="page" @endif>Chat</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ route('chat.index') }}" @if(request()->routeIs('chat.*')) aria-current="page" @endif>Pesan</a></li>
                     @endauth
                 </ul>
                 <ul class="navbar-nav align-items-xl-center gap-md-1">

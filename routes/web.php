@@ -53,9 +53,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/pesanan/{pesanan}/bukti', [PesananController::class, 'bukti'])->name('pesanan.lihat-bukti');
     Route::put('/pesanan/{pesanan}/bukti', [PesananController::class, 'updateBukti'])->name('pesanan.bukti');
 
-    Route::get('/chat', [ChatController::class, 'index'])->name('chat.index');
-    Route::post('/chat', [ChatController::class, 'kirim'])->name('chat.kirim');
-    Route::get('/chat/pesan-baru', [ChatController::class, 'pesanBaru'])->name('chat.pesan-baru');
+    Route::get('/kontak', [ChatController::class, 'index'])->name('chat.index');
+    Route::post('/kontak', [ChatController::class, 'kirim'])->name('chat.kirim');
 
     Route::get('/notifikasi', [NotifikasiController::class, 'index'])->name('notifikasi.index');
 });
@@ -81,8 +80,7 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::resource('bahan', BahanBakuController::class)->except(['create', 'edit', 'show']);
     Route::resource('barang-masuk', BarangMasukController::class)->only(['index', 'create', 'store', 'destroy']);
 
-    Route::get('/chat', [AdminChatController::class, 'index'])->name('chat.index');
-    Route::get('/chat/{user}', [AdminChatController::class, 'show'])->name('chat.show');
-    Route::post('/chat/{user}', [AdminChatController::class, 'kirim'])->name('chat.kirim');
-    Route::get('/chat/{user}/pesan-baru', [AdminChatController::class, 'pesanBaru'])->name('chat.pesan-baru');
+    Route::get('/kontak', [AdminChatController::class, 'index'])->name('chat.index');
+    Route::get('/kontak/{user}', [AdminChatController::class, 'show'])->name('chat.show');
+    Route::post('/kontak/{user}', [AdminChatController::class, 'kirim'])->name('chat.kirim');
 });

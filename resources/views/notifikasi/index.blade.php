@@ -8,7 +8,7 @@
         <div class="card-body py-3">
             <div class="d-flex justify-content-between">
                 <strong>{{ $n->judul }}</strong>
-                <small class="text-muted">{{ \Carbon\Carbon::parse($n->created_at)->translatedFormat('d F Y, H:i') }}</small>
+                <small class="text-muted">{{ (config('database.default') === 'sqlite' ? $n->created_at->copy()->shiftTimezone('UTC')->setTimezone(config('app.timezone')) : $n->created_at)->translatedFormat('d F Y, H:i') }}</small>
             </div>
             <p class="mb-0 text-muted">{{ $n->pesan }}</p>
         </div>

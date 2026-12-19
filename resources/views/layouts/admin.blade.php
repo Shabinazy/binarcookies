@@ -30,7 +30,7 @@
             <a href="{{ route('admin.barang-masuk.index') }}"><i class="bi bi-truck"></i> Barang Masuk</a>
             <a href="{{ route('admin.supplier.index') }}" @if(request()->routeIs('admin.supplier.*')) aria-current="page" @endif><i class="bi bi-shop"></i> Supplier</a>
             <a href="{{ route('admin.bahan.index') }}" @if(request()->routeIs('admin.bahan.*')) aria-current="page" @endif><i class="bi bi-basket"></i> Bahan Baku</a>
-            <a href="{{ route('admin.chat.index') }}" @if(request()->routeIs('admin.chat.*')) aria-current="page" @endif><i class="bi bi-chat-dots"></i> Chat Pelanggan</a>
+            <a href="{{ route('admin.chat.index') }}" @if(request()->routeIs('admin.chat.*')) aria-current="page" @endif><i class="bi bi-chat-dots"></i> Pesan Pelanggan</a>
             <hr class="text-white">
             <a href="{{ route('home') }}" @if(request()->routeIs('home')) aria-current="page" @endif><i class="bi bi-eye"></i> Lihat Toko</a>
             <form method="POST" action="{{ route('logout') }}" class="mt-2">

@@ -1,7 +1,7 @@
 @extends('layouts.admin')
-@section('title', 'Chat Pelanggan')
+@section('title', 'Pesan Pelanggan')
 @section('content')
-<h3 class="fw-bold mb-4">Chat Pelanggan</h3>
+<h3 class="fw-bold mb-4">Pesan Pelanggan</h3>
 
 <div class="card shadow-sm">
     <div class="list-group list-group-flush">
@@ -11,7 +11,7 @@
                 @if($u->belum_dibaca) <span class="badge bg-danger">{{ $u->belum_dibaca }} pesan baru</span> @endif
             </a>
         @empty
-            <div class="list-group-item text-muted">Belum ada pelanggan yang memulai chat.</div>
+            <div class="list-group-item text-muted">Belum ada pelanggan yang mengirim pesan.</div>
         @endforelse
     </div>
 </div>
